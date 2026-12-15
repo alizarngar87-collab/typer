@@ -1,18 +1,20 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 jobs:
-  apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
-      - run: unzip v36.zip
+          gradle-version: '8.9'
+      - run: unzip "$(ls v*.zip | sort -V | tail -1)"
       - run: gradle -p FakeTyper assembleDebug
       - uses: actions/upload-artifact@v4
         with:
